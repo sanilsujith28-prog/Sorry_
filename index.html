@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Valentine ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  overflow:hidden;
+  background:radial-gradient(circle at center,#6b001a 0%,#200008 50%,#000000 90%);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:background 1s ease;
+}
+
+.page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  padding:40px 28px;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  opacity:0;
+  transform:scale(0.98);
+  transition:all 0.6s ease;
+}
+.page.active{display:flex;opacity:1;transform:scale(1);}
+
+h1,h2,h3{font-family:'Playfair Display',serif;margin-bottom:18px;}
+.subtitle{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.8;margin-bottom:25px;}
+button{
+  padding:14px 28px;margin:10px;border:none;border-radius:40px;
+  font-size:16px;cursor:pointer;
+}
+.yes{background:#8b001f;color:white;box-shadow:0 0 20px #8b001f;}
+.no{background:#222;color:white;position:absolute;top:65%;left:60%;transition:all 0.6s ease;}
+.quiz-btn{
+  width:90%;max-width:340px;background:rgba(139,0,31,0.25);
+  border:1px solid #8b001f;color:white;
+}
+.reaction{margin-top:15px;font-size:18px;opacity:0;transition:opacity 0.4s ease;}
+.reaction.show{opacity:1;}
+.final-love{font-size:46px;font-family:'Playfair Display',serif;}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <img src="https://i.giphy.com/media/WK7omsLop0431tZjXb/giphy.gif" width="200">
+  <h1>Hey Baby ❤️</h1>
+  <p class="subtitle">Will you be my Valentine?</p>
+  <button class="yes" onclick="yesClick()">YES</button>
+  <button class="no" id="noBtn" onclick="moveNo()">NO</button>
+</div>
+
+<!-- VALENTINE -->
+<div class="page" id="valentine">
+  <h2>Happy Valentine's Day Baby 💍😘❤️</h2>
+  <p class="subtitle">
+  Every second of knowing you has been a bliss!<br>
+  Thanks for barging into my life making it as bright as your soul! 😘
+  </p>
+  <button onclick="showPage('week')">Continue 😏</button>
+</div>
+
+<!-- WEEK -->
+<div class="page" id="week">
+  <h2>Happy Valentine’s Week My Valentine ❤️</h2>
+  <p class="subtitle">
+  I’ve got a lot of presents for you…<br>
+  But before that…<br>
+  you need to complete my quiz to unlock them 😏<br><br>
+  I know you hate questions,<br>
+  but bear with me now…<br>
+  so you can bare with me later 💋😝
+  </p>
+  <button onclick="showPage('quiz1')">Start the quiz 😏</button>
+</div>
+
+<!-- QUIZ 1 -->
+<div class="page" id="quiz1">
+  <img src="https://i.giphy.com/media/fLhmhwuZ0dRXjh5jM9/giphy.gif" width="200">
+  <h3>Who is the boss of this relationship?</h3>
+  <button class="quiz-btn" onclick="bossAnswer()">Me</button>
+  <button class="quiz-btn" onclick="bossAnswer()">Obviously me</button>
+  <button class="quiz-btn" onclick="bossAnswer()">You know who it is!!!!!</button>
+  <div id="bossReaction" class="reaction"></div>
+</div>
+
+<!-- QUIZ 2 -->
+<div class="page" id="quiz2">
+  <img src="https://i.giphy.com/media/IpeXBG7uNM6XJKUVcg/giphy.gif" width="200">
+  <h3>Who said I love you first? ❤️</h3>
+  <button class="quiz-btn" onclick="loveCorrect()">Me</button>
+  <button class="quiz-btn" onclick="loveWrong()">You</button>
+  <button class="quiz-btn" onclick="loveWrong()">I forgot</button>
+  <div id="loveReaction" class="reaction"></div>
+</div>
+
+<!-- QUIZ 3 -->
+<div class="page" id="quiz3">
+  <h3>Where do I plan on spending the rest of my life?</h3>
+  <button class="quiz-btn" onclick="wrong()">Paris</button>
+  <button class="quiz-btn" onclick="correct()">In your heart ❤️</button>
+  <button class="quiz-btn" onclick="wrong()">On the moon</button>
+  <div id="q3Reaction" class="reaction"></div>
+</div>
+
+<!-- GIFT 1 -->
+<div class="page" id="gift1">
+  <h2>Present 1 🎁</h2>
+  <p class="subtitle">
+  Hi Baby,<br><br>
+  Thank you for making me the luckiest guy, I love you❤️😘!!<br><br>
+  It's almost been an year since I've known you and I've been falling deeper and deeper in love with you with every passing second, and I miss you more and more everyday😭😭(your fault)!!<br><br>
+  Happy Valentine's my valentine, the first of ♾️!<br><br>
+  Can't wait to spend the rest of my life with you! 😘
+  </p>
+  <button onclick="showPage('gift2')">Next Present 😏</button>
+</div>
+
+<!-- GIFT 2 -->
+<div class="page" id="gift2">
+  <h2>Present 2 🎁</h2>
+  <p class="subtitle">
+  Meeeee ❤️❤️❤️👉🏻👈🏻<br><br>
+  I'm all yours forever 😘😘
+  </p>
+  <button onclick="showPage('gift3')">One more 😏</button>
+</div>
+
+<!-- GIFT 3 -->
+<div class="page" id="gift3">
+  <h2>Present 3 🎁</h2>
+  <p class="subtitle">
+  Itni bhi kya jaldi hai…<br>
+  Valentine’s Day tak toh ruk jao ❤️
+  </p>
+  <button onclick="showPage('final')">Final Surprise 💋</button>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="final">
+  <div class="final-love">I LOVE YOU 💋❤️</div>
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function yesClick(){ showPage('valentine'); }
+function moveNo(){
+  const btn=document.getElementById("noBtn");
+  btn.style.top=Math.random()*70+"%";
+  btn.style.left=Math.random()*70+"%";
+}
+
+function bossAnswer(){
+  let r=document.getElementById("bossReaction");
+  r.innerHTML="Yes ma’am 😏 You’re always the boss.";
+  r.classList.add("show");
+  setTimeout(()=>showPage('quiz2'),1200);
+}
+
+function loveCorrect(){
+  let r=document.getElementById("loveReaction");
+  r.innerHTML="But I tell it everyday now 😘😘";
+  r.classList.add("show");
+  setTimeout(()=>showPage('quiz3'),1200);
+}
+
+function loveWrong(){
+  let r=document.getElementById("loveReaction");
+  r.innerHTML="Wrong answer 😌 Right answers only… ahem ahem 😏";
+  r.classList.add("show");
+}
+
+function correct(){
+  let r=document.getElementById("q3Reaction");
+  r.innerHTML="Exactly ❤️";
+  r.classList.add("show");
+  setTimeout(()=>showPage('gift1'),1200);
+}
+
+function wrong(){
+  let r=document.getElementById("q3Reaction");
+  r.innerHTML="Nice try 😉 Aim closer.";
+  r.classList.add("show");
+}
+</script>
+
+</body>
+</html>
